@@ -1,0 +1,12 @@
+{
+  "id": "weather",
+  "name": "Tempo",
+  "description": "Clima atual e qualidade do ar via Open-Meteo.",
+  "entrypoint": "plugin.py",
+  "default_config": {
+    "enabled": true,
+    "city": "São Paulo",
+    "country": "Brazil",
+    "units": "metric"
+  }
+}

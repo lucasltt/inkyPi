@@ -1,0 +1,14 @@
+{
+  "id": "openweathermap",
+  "name": "OpenWeatherMap Station",
+  "description": "Painel meteorologico tabular via OpenWeatherMap.",
+  "entrypoint": "plugin.py",
+  "default_config": {
+    "enabled": true,
+    "city": "São Paulo",
+    "country": "BR",
+    "api_key": "",
+    "units": "metric",
+    "lang": "pt_br"
+  }
+}

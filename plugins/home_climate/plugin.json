@@ -1,0 +1,36 @@
+{
+  "id": "home_climate",
+  "name": "Clima Casa",
+  "description": "Clima atual via OpenWeatherMap e comodos via Home Assistant.",
+  "entrypoint": "plugin.py",
+  "default_config": {
+    "enabled": false,
+    "city": "Sao Paulo",
+    "country": "BR",
+    "api_key": "",
+    "units": "metric",
+    "lang": "pt_br",
+    "home_assistant": {
+      "base_url": "",
+      "token": "",
+      "timeout_seconds": 8
+    },
+    "rooms": [
+      {
+        "name": "Sala",
+        "temperature_entity": "sensor.sala_temperature",
+        "humidity_entity": "sensor.sala_humidity"
+      },
+      {
+        "name": "Quarto",
+        "temperature_entity": "sensor.quarto_temperature",
+        "humidity_entity": "sensor.quarto_humidity"
+      },
+      {
+        "name": "Cozinha",
+        "temperature_entity": "sensor.cozinha_temperature",
+        "humidity_entity": "sensor.cozinha_humidity"
+      }
+    ]
+  }
+}

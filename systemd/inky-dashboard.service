@@ -1,0 +1,17 @@
+[Unit]
+Description=Inky Raspberry Pi E-Ink Dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lucasltt
+WorkingDirectory=/opt/inky-dashboard
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=/opt/inky-dashboard
+ExecStart=/opt/inky-dashboard/.venv/bin/uvicorn inky_dashboard.main:app --host 0.0.0.0 --port 8080
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inky Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20260613-tabs" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="toolbar">
+        <div>
+          <h1>Inky Dashboard</h1>
+          <p id="service-status">Conectando...</p>
+        </div>
+        <div class="actions">
+          <button id="render-btn" type="button">Renderizar</button>
+          <button id="update-btn" type="button">Atualizar display</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <form id="config-form" class="panel">
+          <nav class="tabs" aria-label="Configurações">
+            <button class="tab-button active" data-tab="general" type="button">Geral</button>
+            <button class="tab-button" data-tab="auto" type="button">Auto</button>
+            <button class="tab-button" data-tab="owm" type="button">OpenWeather</button>
+            <button class="tab-button" data-tab="home" type="button">Casa</button>
+            <button class="tab-button" data-tab="fallback" type="button">Fallback</button>
+            <button class="tab-button" data-tab="display" type="button">Display</button>
+          </nav>
+
+          <section class="tab-panel active" data-panel="general">
+            <h2>Dashboard</h2>
+            <label>
+              Título no display
+              <input id="dashboard-title" name="title" type="text" autocomplete="off" />
+            </label>
+          </section>
+
+          <section class="tab-panel" data-panel="auto">
+            <h2>Atualização automática</h2>
+            <label class="check">
+              <input id="auto-enabled" name="auto-enabled" type="checkbox" />
+              Atualizar display automaticamente
+            </label>
+            <div class="interval-row">
+              <label>
+                Intervalo
+                <input id="auto-interval" name="auto-interval" type="number" min="1" step="1" />
+              </label>
+              <label>
+                Unidade
+                <select id="auto-unit">
+                  <option value="seconds">Segundos</option>
+                  <option value="minutes">Minutos</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Modo automático
+              <select id="auto-refresh-mode">
+                <option value="full">Completo</option>
+                <option value="fast">Rápido</option>
+                <option value="partial">Parcial</option>
+              </select>
+            </label>
+            <label class="check">
+              <input id="auto-rotate" name="auto-rotate" type="checkbox" />
+              Alternar plugins ativos
+            </label>
+            <label class="check">
+              <input id="auto-start" name="auto-start" type="checkbox" />
+              Atualizar ao iniciar serviço
+            </label>
+            <p class="status-line" id="auto-status">Auto-update desligado.</p>
+          </section>
+
+          <section class="tab-panel" data-panel="owm">
+            <h2>OpenWeatherMap</h2>
+            <label>
+              Cidade
+              <input id="owm-city" name="owm-city" type="text" autocomplete="off" />
+            </label>
+            <label>
+              País/código
+              <input id="owm-country" name="owm-country" type="text" autocomplete="off" />
+            </label>
+            <label>
+              API key
+              <input id="owm-api-key" name="owm-api-key" type="password" autocomplete="off" />
+            </label>
+            <label class="check">
+              <input id="owm-enabled" name="owm-enabled" type="checkbox" />
+              Plugin OpenWeatherMap ativo
+            </label>
+          </section>
+
+          <section class="tab-panel" data-panel="home">
+            <h2>Clima Casa</h2>
+            <p class="status-line">Este plugin usa a mesma cidade, país e API key da aba OpenWeather, além dos dados do Home Assistant.</p>
+            <label class="check">
+              <input id="home-climate-enabled" name="home-climate-enabled" type="checkbox" />
+              Plugin Clima Casa ativo
+            </label>
+            <label>
+              URL do Home Assistant
+              <input id="ha-base-url" name="ha-base-url" type="url" placeholder="http://homeassistant.local:8123" autocomplete="off" />
+            </label>
+            <label>
+              Token REST do Home Assistant
+              <input id="ha-token" name="ha-token" type="password" autocomplete="off" />
+            </label>
+            <label>
+              Cômodos (JSON)
+              <textarea id="home-rooms" name="home-rooms" rows="9" spellcheck="false"></textarea>
+            </label>
+          </section>
+
+          <section class="tab-panel" data-panel="fallback">
+            <h2>Open-Meteo fallback</h2>
+            <label>
+              Cidade
+              <input id="weather-city" name="city" type="text" autocomplete="off" />
+            </label>
+            <label>
+              País
+              <input id="weather-country" name="country" type="text" autocomplete="off" />
+            </label>
+            <label class="check">
+              <input id="weather-enabled" name="enabled" type="checkbox" />
+              Plugin fallback ativo
+            </label>
+          </section>
+
+          <section class="tab-panel" data-panel="display">
+            <h2>Display</h2>
+            <label>
+              Modo manual
+              <select id="refresh-mode">
+                <option value="full">Completo</option>
+                <option value="fast">Rápido</option>
+                <option value="partial">Parcial</option>
+              </select>
+            </label>
+            <label>
+              Limite de parciais antes de completo
+              <input id="partial-limit" type="number" min="1" max="30" />
+            </label>
+            <div class="display-actions">
+              <button id="clear-btn" type="button">Limpar</button>
+              <button id="sleep-btn" type="button">Sleep</button>
+            </div>
+          </section>
+
+          <button id="save-btn" type="submit">Salvar configurações</button>
+        </form>
+
+        <section class="panel preview-panel">
+          <h2>Preview 800×480</h2>
+          <div class="preview-frame">
+            <img id="preview" src="/api/preview" alt="Preview do dashboard e-ink" />
+          </div>
+          <pre id="metadata"></pre>
+        </section>
+      </section>
+
+      <section class="panel logs">
+        <h2>Logs</h2>
+        <ul id="logs"></ul>
+      </section>
+    </main>
+    <script src="/static/app.js?v=20260613-tabs"></script>
+  </body>
+</html>
